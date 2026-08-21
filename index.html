@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chirag Gangwani — Graphic & UI/UX Designer</title>
+<meta name="description" content="Chirag Gangwani — Graphic Designer & UI/UX Designer. I turn ideas into bold, meaningful visuals. Branding, social media design, print & digital product design.">
+<meta name="author" content="Chirag Gangwani">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b;
+  --bg-2:#111113;
+  --card:#151517;
+  --line:#242427;
+  --text:#f4f4f5;
+  --muted:#9a9aa2;
+  --accent:#ff5d3b;
+  --accent-soft:rgba(255,93,59,.12);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+section{padding:120px 6vw;position:relative}
+::selection{background:var(--accent);color:#fff}
+
+/* scrollbar */
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2c2c30;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* Cursor */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cursor-dot{width:7px;height:7px;background:var(--accent)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(255,255,255,.4);transition:width .25s,height .25s,background .25s,border .25s}
+.cursor-ring.grow{width:64px;height:64px;background:var(--accent-soft);border-color:transparent}
+@media(max-width:900px){.cursor-dot,.cursor-ring{display:none}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 6vw;transition:all .4s ease;
+}
+nav.scrolled{background:rgba(10,10,11,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 6vw}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:.9rem;color:var(--muted);font-weight:500;position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--accent);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.cta-btn{
+  background:var(--accent);color:#fff;padding:11px 22px;border-radius:40px;
+  font-weight:600;font-size:.88rem;border:none;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;white-space:nowrap;
+}
+.cta-btn:hover{box-shadow:0 10px 30px rgba(255,93,59,.4);transform:translateY(-2px)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100}
+.burger span{width:26px;height:2px;background:var(--text);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+@media(max-width:960px){
+  .nav-links{
+    position:fixed;top:0;right:-100%;height:100vh;width:75%;max-width:320px;
+    background:var(--bg-2);flex-direction:column;justify-content:center;gap:34px;
+    transition:right .45s cubic-bezier(.7,0,.3,1);border-left:1px solid var(--line);
+  }
+  .nav-links.open{right:0}
+  .nav-links a{font-size:1.2rem}
+  .burger{display:flex}
+}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:140px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0}
+.blob1{width:480px;height:480px;background:radial-gradient(circle,#ff5d3b,transparent 70%);top:-120px;right:-80px;animation:float 12s ease-in-out infinite}
+.blob2{width:400px;height:400px;background:radial-gradient(circle,#6b3bff,transparent 70%);bottom:-100px;left:-60px;opacity:.35;animation:float 16s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-40px) scale(1.1)}}
+.hero-inner{position:relative;z-index:2;max-width:1100px}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 16px;border-radius:40px;font-size:.8rem;color:var(--muted);margin-bottom:26px;background:rgba(255,255,255,.02)}
+.hero .badge .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e}
+.hero h1{font-size:clamp(2.8rem,9vw,7.5rem);font-weight:700;text-transform:uppercase}
+.hero h1 .stroke{-webkit-text-stroke:1.5px var(--text);color:transparent}
+.hero .role{font-size:clamp(1rem,3vw,1.6rem);color:var(--accent);font-family:'Space Grotesk';font-weight:500;margin:14px 0 20px}
+.hero p.lead{max-width:560px;color:var(--muted);font-size:1.08rem;margin-bottom:38px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-outline{border:1px solid var(--line);padding:13px 28px;border-radius:40px;font-weight:600;font-size:.92rem;transition:.3s;background:transparent;color:var(--text);cursor:pointer}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-fill{background:var(--accent);color:#fff;padding:14px 30px;border-radius:40px;font-weight:600;font-size:.92rem;transition:.3s;border:none;cursor:pointer}
+.btn-fill:hover{box-shadow:0 12px 34px rgba(255,93,59,.45);transform:translateY(-2px)}
+.marquee{position:absolute;bottom:26px;left:0;width:100%;overflow:hidden;white-space:nowrap;opacity:.06;z-index:0}
+.marquee span{font-family:'Space Grotesk';font-weight:700;font-size:6rem;text-transform:uppercase;display:inline-block;animation:scroll 22s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Section headers */
+.sec-head{margin-bottom:60px;max-width:800px}
+.sec-tag{color:var(--accent);font-family:'Space Grotesk';font-weight:600;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-tag::before{content:'';width:34px;height:1px;background:var(--accent)}
+.sec-head h2{font-size:clamp(1.9rem,5vw,3.4rem);font-weight:700}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-visual{aspect-ratio:1;border-radius:var(--radius);background:linear-gradient(135deg,#1a1a1d,#0e0e10);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.about-visual .init{font-family:'Space Grotesk';font-weight:700;font-size:clamp(5rem,14vw,11rem);background:linear-gradient(135deg,var(--accent),#ff9d6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.about-visual::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,var(--accent-soft),transparent 60%)}
+.about-text p{color:var(--muted);font-size:1.05rem;margin-bottom:20px}
+.about-text p strong{color:var(--text);font-weight:600}
+.mini-stats{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
+.mini-stats div span{display:block;font-family:'Space Grotesk';font-size:1.8rem;font-weight:700;color:var(--accent)}
+.mini-stats div small{color:var(--muted);font-size:.85rem}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:40px}}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.skill-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 22px;
+  transition:.4s;cursor:default;position:relative;overflow:hidden;
+}
+.skill-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:.4s}
+.skill-card:hover{transform:translateY(-6px);border-color:#333;background:#1a1a1d}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-card .ic{font-size:1.6rem;margin-bottom:14px;display:block}
+.skill-card h4{font-size:1.02rem;font-weight:600;margin-bottom:4px}
+.skill-card small{color:var(--muted);font-size:.78rem}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.service-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:38px 32px;transition:.4s;position:relative;overflow:hidden}
+.service-card:hover{transform:translateY(-8px);background:linear-gradient(160deg,#1c1c1f,#101012);border-color:#38383d}
+.service-num{font-family:'Space Grotesk';font-size:.85rem;color:var(--accent);font-weight:600}
+.service-card h3{font-size:1.5rem;font-weight:600;margin:16px 0 12px}
+.service-card p{color:var(--muted);font-size:.95rem}
+.service-card .arrow{margin-top:24px;font-size:1.3rem;color:var(--accent);opacity:0;transform:translateX(-8px);transition:.4s}
+.service-card:hover .arrow{opacity:1;transform:none}
+.services-cta{text-align:center;margin-top:60px;padding:50px;border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(circle at 50% 0%,var(--accent-soft),transparent 60%)}
+.services-cta h3{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:600;margin-bottom:24px}
+
+/* WORK */
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+.filter-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 20px;border-radius:40px;font-size:.85rem;font-weight:500;cursor:pointer;transition:.3s;font-family:'Inter'}
+.filter-btn.active,.filter-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+.project{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:.5s;cursor:pointer}
+.project.hide{display:none}
+.project:hover{transform:translateY(-8px);border-color:#3a3a40}
+.project .thumb{aspect-ratio:4/3;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:1.4rem;color:rgba(255,255,255,.85);text-align:center;padding:20px}
+.project .thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.project:hover .thumb{transform:scale(1.04)}
+.project .cat-tag{position:absolute;top:16px;left:16px;z-index:3;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);padding:5px 13px;border-radius:30px;font-size:.72rem;font-weight:600;color:#fff;font-family:'Inter'}
+.project .info{padding:24px}
+.project .info h3{font-size:1.25rem;font-weight:600;margin-bottom:8px}
+.project .info p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.view-proj{color:var(--accent);font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:7px;transition:gap .3s}
+.project:hover .view-proj{gap:13px}
+
+/* EXPERIENCE */
+.timeline{position:relative;max-width:820px;margin:0 auto;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),transparent)}
+.tl-item{position:relative;margin-bottom:44px}
+.tl-item::before{content:'';position:absolute;left:-38px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.tl-item.future::before{border-color:#3a3a40;box-shadow:none}
+.tl-date{color:var(--accent);font-weight:600;font-size:.82rem;font-family:'Space Grotesk';text-transform:uppercase;letter-spacing:.08em}
+.tl-item h3{font-size:1.35rem;font-weight:600;margin:8px 0 4px}
+.tl-role{color:var(--text);font-weight:500;margin-bottom:12px}
+.tl-item ul{list-style:none;color:var(--muted);font-size:.92rem}
+.tl-item li{padding-left:20px;position:relative;margin-bottom:6px}
+.tl-item li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+.tl-item.future{opacity:.6}
+.tl-item.future h3{color:var(--muted)}
+
+/* STATS */
+.stats{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+.stat h3{font-family:'Space Grotesk';font-size:clamp(2.4rem,6vw,4rem);font-weight:700;background:linear-gradient(135deg,var(--accent),#ff9d6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{color:var(--muted);font-size:.95rem;margin-top:6px}
+@media(max-width:700px){.stats-grid{grid-template-columns:1fr 1fr;gap:40px 20px}}
+
+/* RESUME */
+.resume{text-align:center}
+.resume-box{border:1px solid var(--line);border-radius:24px;padding:70px 6vw;background:radial-gradient(circle at 50% 120%,var(--accent-soft),transparent 60%)}
+.resume-box h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:700;margin-bottom:16px;max-width:700px;margin-inline:auto}
+.resume-box p{color:var(--muted);margin-bottom:34px;max-width:520px;margin-inline:auto}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px}
+.contact-links{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.contact-links a{display:flex;align-items:center;gap:16px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;transition:.3s;background:var(--card)}
+.contact-links a:hover{border-color:var(--accent);transform:translateX(6px);background:#1a1a1d}
+.contact-links .ic{width:42px;height:42px;flex-shrink:0;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.contact-links b{display:block;font-size:.95rem;font-weight:600}
+.contact-links small{color:var(--muted);font-size:.82rem}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:40px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px;font-weight:500}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;color:var(--text);font-family:'Inter';font-size:.95rem;transition:.3s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field textarea{resize:vertical;min-height:120px}
+.form-msg{display:none;margin-top:16px;padding:14px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:.9rem;font-weight:500;text-align:center}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr;gap:44px}}
+
+/* FOOTER */
+footer{padding:60px 6vw 40px;border-top:1px solid var(--line);text-align:center}
+footer .logo{justify-content:center;font-size:1.6rem;margin-bottom:8px}
+footer .role{color:var(--muted);font-size:.9rem;margin-bottom:24px}
+.social-row{display:flex;gap:14px;justify-content:center;margin-bottom:30px;flex-wrap:wrap}
+.social-row a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s;font-size:.95rem}
+.social-row a:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-4px)}
+footer .copy{color:var(--muted);font-size:.82rem}
+
+@media(max-width:600px){section{padding:80px 6vw}}
+</style>
+</head>
+<body>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="logo">Chirag<span>.</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView()">Let's Work Together</button>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="hero-inner">
+    <div class="badge reveal"><span class="dot"></span> Available for freelance & internships</div>
+    <h1 class="reveal">Chirag<br><span class="stroke">Gangwani</span></h1>
+    <div class="role reveal">Graphic Designer &amp; UI/UX Designer</div>
+    <p class="lead reveal">I create visual experiences that make brands stand out, communicate clearly, and connect with people. I turn ideas into bold, meaningful visuals.</p>
+    <div class="hero-btns reveal">
+      <button class="btn-fill magnetic" onclick="document.getElementById('work').scrollIntoView()">View My Work</button>
+      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView()">Let's Work Together</button>
+    </div>
+  </div>
+  <div class="marquee"><span>DESIGN · BRANDING · UI/UX · CREATIVE · DESIGN · BRANDING · UI/UX · CREATIVE ·&nbsp;</span></div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-head reveal">
+    <div class="sec-tag">About Me</div>
+    <h2>A Designer Who Turns Ideas Into Visual Experiences.</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-visual reveal"><div class="init">CG</div></div>
+    <div class="about-text reveal">
+      <p>I'm <strong>Chirag Gangwani</strong>, a creative Graphic Designer with hands-on experience in branding, social media design, visual communication and digital design. I enjoy building visuals that feel purposeful — clean, bold, and easy to connect with.</p>
+      <p>My work spans <strong>brand identity, print-ready artwork, marketing creatives and social media design</strong>, and I'm currently growing my focus toward <strong>UI/UX and product design</strong> — bringing the same attention to detail into digital interfaces and user experiences.</p>
+      <p>I believe great design is a balance of aesthetics and clarity. Every project is an opportunity to solve a problem beautifully.</p>
+      <div class="mini-stats">
+        <div><span>1+</span><small>Years Experience</small></div>
+        <div><span>Multiple</span><small>Creative Projects</small></div>
+        <div><span>∞</span><small>Always Learning</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-head reveal">
+    <div class="sec-tag">My Toolkit</div>
+    <h2>Skills &amp; Tools I Work With</h2>
+  </div>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-head reveal">
+    <div class="sec-tag">What I Do</div>
+    <h2>Services I Offer</h2>
+  </div>
+  <div class="services-grid" id="servicesGrid"></div>
+  <div class="services-cta reveal">
+    <h3>Have a project in mind? Let's create something amazing.</h3>
+    <button class="btn-fill magnetic" onclick="document.getElementById('contact').scrollIntoView()">Start a Project</button>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="sec-head reveal">
+    <div class="sec-tag">Featured Work</div>
+    <h2>Selected Projects &amp; Case Studies</h2>
+  </div>
+  <div class="filters reveal" id="filters"></div>
+  <div class="work-grid" id="workGrid"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-head reveal">
+    <div class="sec-tag">My Journey</div>
+    <h2>Experience</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-date">Present</div>
+      <h3>Parth Trendz Pvt Ltd</h3>
+      <div class="tl-role">Graphic Designer</div>
+      <ul>
+        <li>Hang tag design for apparel brands</li>
+        <li>Apparel-related creative &amp; branding design</li>
+        <li>Print-ready artwork preparation</li>
+        <li>Visual communication across products</li>
+      </ul>
+    </div>
+    <div class="tl-item future reveal">
+      <div class="tl-date">Next Chapter</div>
+      <h3>Your Opportunity Here</h3>
+      <div class="tl-role">Open to new roles &amp; collaborations</div>
+      <ul><li>Actively growing in UI/UX &amp; product design</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat reveal"><h3 data-count="1" data-suffix="+">0</h3><p>Years Experience</p></div>
+    <div class="stat reveal"><h3 data-text="Multiple">0</h3><p>Creative Projects</p></div>
+    <div class="stat reveal"><h3 data-text="G + D">0</h3><p>Graphic + Digital</p></div>
+    <div class="stat reveal"><h3 data-text="∞">0</h3><p>Always Learning</p></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section class="resume">
+  <div class="resume-box reveal">
+    <h2>Want to know more about my work?</h2>
+    <p>Grab a copy of my resume to explore my full skill set, experience and design journey in detail.</p>
+    <!-- Replace href with your resume PDF link -->
+    <a href="#" download class="btn-fill magnetic" style="display:inline-block">⬇ Download Resume</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-head reveal">
+    <div class="sec-tag">Get In Touch</div>
+    <h2>Let's Create Something Great Together.</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p style="color:var(--muted);font-size:1.05rem;max-width:440px">Have a project, collaboration, internship or freelance opportunity? I'd love to hear from you.</p>
+      <div class="contact-links">
+        <!-- Update these links -->
+        <a href="mailto:chirag@example.com"><span class="ic">✉️</span><span><b>Email</b><small>chirag@example.com</small></span></a>
+        <a href="https://wa.me/910000000000" target="_blank"><span class="ic">💬</span><span><b>WhatsApp</b><small>Message me directly</small></span></a>
+        <a href="https://instagram.com/" target="_blank"><span class="ic">📸</span><span><b>Instagram</b><small>@chirag.designs</small></span></a>
+        <a href="https://linkedin.com/" target="_blank"><span class="ic">in</span><span><b>LinkedIn</b><small>Chirag Gangwani</small></span></a>
+        <a href="https://behance.net/" target="_blank"><span class="ic">Bē</span><span><b>Behance</b><small>View portfolio</small></span></a>
+      </div>
+    </div>
+    <form class="form-card reveal" id="contactForm">
+      <div class="field"><label>Name</label><input type="text" required placeholder="Your full name"></div>
+      <div class="field"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+      <div class="field"><label>Project Type</label>
+        <select required>
+          <option value="">Select a project type</option>
+          <option>Graphic Design</option>
+          <option>Branding</option>
+          <option>Social Media Design</option>
+          <option>UI/UX Design</option>
+          <option>Packaging / Print</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Message</label><textarea required placeholder="Tell me about your project..."></textarea></div>
+      <button type="submit" class="btn-fill magnetic" style="width:100%">Send Message</button>
+      <div class="form-msg" id="formMsg">✓ Thanks! Your message has been captured. I'll get back to you soon.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Chirag<span>.</span></div>
+  <div class="role">Graphic Designer &amp; UI/UX Designer</div>
+  <div class="social-row">
+    <a href="https://instagram.com/" target="_blank" title="Instagram">📸</a>
+    <a href="https://linkedin.com/" target="_blank" title="LinkedIn">in</a>
+    <a href="https://behance.net/" target="_blank" title="Behance">Bē</a>
+    <a href="https://wa.me/910000000000" target="_blank" title="WhatsApp">💬</a>
+    <a href="mailto:chirag@example.com" title="Email">✉️</a>
+  </div>
+  <div class="copy">© 2026 Chirag Gangwani. All Rights Reserved.</div>
+</footer>
+
+<script>
+/* ---------- DATA (easy to edit) ---------- */
+const skills = [
+  {n:'Adobe Photoshop',c:'Photo Editing',i:'🎨'},
+  {n:'Adobe Illustrator',c:'Vector Art',i:'✒️'},
+  {n:'Adobe XD',c:'Prototyping',i:'📐'},
+  {n:'CorelDRAW',c:'Print Design',i:'🖌️'},
+  {n:'Canva',c:'Quick Creatives',i:'⚡'},
+  {n:'Figma',c:'UI Design',i:'🧩'},
+  {n:'Typography',c:'Type Systems',i:'🔤'},
+  {n:'Branding',c:'Identity',i:'💠'},
+  {n:'Social Media Design',c:'Content',i:'📱'},
+  {n:'UI/UX Design',c:'Product',i:'🧠'},
+  {n:'HTML',c:'Markup',i:'📄'},
+  {n:'CSS',c:'Styling',i:'🎯'},
+  {n:'JavaScript',c:'Interaction',i:'⚙️'},
+];
+const services = [
+  {n:'Graphic Design',d:'Social media posts, posters, advertisements and marketing creatives crafted to grab attention.'},
+  {n:'Branding',d:'Visual identity, brand assets, typography systems and creative direction that build recognition.'},
+  {n:'Social Media Design',d:'Engaging, conversion-focused social media creatives designed to grow and connect.'},
+  {n:'UI/UX Design',d:'Modern interfaces, wireframes, user experiences and digital product design.'},
+];
+const gradients = [
+  'linear-gradient(135deg,#ff5d3b,#ff9d6b)',
+  'linear-gradient(135deg,#6b3bff,#b06bff)',
+  'linear-gradient(135deg,#0ea5e9,#22d3ee)',
+  'linear-gradient(135deg,#f43f5e,#fb7185)',
+  'linear-gradient(135deg,#10b981,#34d399)',
+  'linear-gradient(135deg,#f59e0b,#fbbf24)',
+  'linear-gradient(135deg,#8b5cf6,#ec4899)',
+];
+const projects = [
+  {t:'Social Media Campaign',cat:'Social Media',d:'A cohesive multi-post campaign built to boost engagement and brand recall.'},
+  {t:'Apparel Hang Tag Design',cat:'Packaging',d:'Print-ready hang tags balancing brand aesthetics with product info.'},
+  {t:'Brand Identity System',cat:'Branding',d:'Logo, palette, typography and brand guidelines for a fresh identity.'},
+  {t:'Event Poster Series',cat:'Print Design',d:'Bold, typographic posters designed for maximum visual impact.'},
+  {t:'Instagram Creative Set',cat:'Social Media',d:'Scroll-stopping Instagram creatives with a consistent visual language.'},
+  {t:'Mobile App UI Concept',cat:'UI/UX',d:'Clean, user-focused interface design with intuitive flows.'},
+  {t:'Product Packaging',cat:'Packaging',d:'Eye-catching packaging design ready for production.'},
+  {t:'Marketing Ad Creatives',cat:'Print Design',d:'Conversion-driven advertisement designs for print & digital.'},
+];
+const categories = ['All','Branding','Social Media','Print Design','UI/UX','Packaging'];
+
+/* ---------- RENDER ---------- */
+const skillsGrid=document.getElementById('skillsGrid');
+skills.forEach(s=>{
+  skillsGrid.insertAdjacentHTML('beforeend',
+  `<div class="skill-card reveal"><span class="ic">${s.i}</span><h4>${s.n}</h4><small>${s.c}</small></div>`);
+});
+
+const servicesGrid=document.getElementById('servicesGrid');
+services.forEach((s,i)=>{
+  servicesGrid.insertAdjacentHTML('beforeend',
+  `<div class="service-card reveal"><div class="service-num">0${i+1}</div><h3>${s.n}</h3><p>${s.d}</p><div class="arrow">→</div></div>`);
+});
+
+const workGrid=document.getElementById('workGrid');
+projects.forEach((p,i)=>{
+  workGrid.insertAdjacentHTML('beforeend',
+  `<div class="project reveal" data-cat="${p.cat}">
+    <div class="thumb" style="background:${gradients[i%gradients.length]}">${p.t}</div>
+    <div class="info">
+      <span class="view-proj" style="font-size:.72rem;color:var(--muted);margin-bottom:10px;display:block">${p.cat}</span>
+      <h3>${p.t}</h3>
+      <p>${p.d}</p>
+      <span class="view-proj">View Project →</span>
+    </div>
+    <span class="cat-tag">${p.cat}</span>
+  </div>`);
+});
+
+const filters=document.getElementById('filters');
+categories.forEach((c,i)=>{
+  filters.insertAdjacentHTML('beforeend',
+  `<button class="filter-btn ${i===0?'active':''}" data-f="${c}">${c}</button>`);
+});
+filters.addEventListener('click',e=>{
+  if(!e.target.classList.contains('filter-btn'))return;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  const f=e.target.dataset.f;
+  document.querySelectorAll('.project').forEach(p=>{
+    p.classList.toggle('hide', f!=='All' && p.dataset.cat!==f);
+  });
+});
+
+/* ---------- REVEAL ---------- */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- COUNTERS ---------- */
+const statsIO=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('h3').forEach(h=>{
+        if(h.dataset.text){h.textContent=h.dataset.text;return;}
+        const target=+h.dataset.count, suf=h.dataset.suffix||'';
+        let cur=0; const step=Math.max(1,target/40);
+        const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}h.textContent=Math.floor(cur)+suf;},30);
+      });
+      statsIO.unobserve(e.target);
+    }
+  });
+},{threshold:0.4});
+statsIO.observe(document.getElementById('statsGrid'));
+
+/* ---------- NAV ---------- */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+const burger=document.getElementById('burger'), navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a,button').forEach(l=>l.addEventListener('click',()=>{burger.classList.remove('open');navLinks.classList.remove('open')}));
+
+/* ---------- FORM ---------- */
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const msg=document.getElementById('formMsg');
+  msg.style.display='block';
+  e.target.reset();
+  setTimeout(()=>msg.style.display='none',5000);
+});
+
+/* ---------- CURSOR ---------- */
+const dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+function anim(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim)}anim();
+document.querySelectorAll('a,button,.project,.skill-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('grow'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('grow'));
+});
+
+/* ---------- MAGNETIC ---------- */
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+    btn.style.transform=`translate(${x*.3}px,${y*.4}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>btn.style.transform='');
+});
+</script>
+</body>
+</html>
